@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="DuitKu: aplikasi web pencatatan keuangan harian.">
+<meta name="theme-color" content="#0d3b2c">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DuitKu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>DuitKu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+<div id="boot" hidden><div class="a-logo" aria-hidden="true"><img src="icons/logo-256.png" alt=""></div><p id="bootTxt">Memuat DuitKu...</p></div>
+<main id="auth" hidden>
+  <section class="a-hero" aria-hidden="true">
+    <div class="a-logo"><img src="icons/logo-256.png" alt=""></div>
+    <h1>DuitKu</h1>
+    <p class="a-tag">Catat, atur, dan pahami keuanganmu dalam satu aplikasi.</p>
+    <ul>
+      <li><span>&#10003;</span> Catat pemasukan dan pengeluaran harian</li>
+      <li><span>&#10003;</span> Anggaran bulanan dan target tabungan</li>
+      <li><span>&#10003;</span> Laporan grafik, kalkulator, dan ekspor Excel</li>
+    </ul>
+  </section>
+  <section class="a-panel">
+    <div class="a-box">
+      <div class="a-mbrand"><div class="a-logo" aria-hidden="true"><img src="icons/logo-256.png" alt=""></div><b>DuitKu</b></div>
+      <h2 id="aJudul">Selamat datang kembali</h2>
+      <p class="sub" id="aSub">Masuk untuk melanjutkan ke catatan keuanganmu.</p>
+      <div class="a-tabs" role="tablist" aria-label="Masuk atau daftar">
+        <button type="button" role="tab" id="tMasuk" aria-selected="true">Masuk</button>
+        <button type="button" role="tab" id="tDaftar" aria-selected="false" tabindex="-1">Daftar</button>
+      </div>
+      <div id="gWrap">
+        <div id="gBtn" hidden></div>
+        <button type="button" class="a-google" id="gFake"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.1 5.5c4.3-4 6.8-9.9 6.8-16.9z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.4-4.6 2.3-8.8 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Lanjutkan dengan Google</span></button>
+      </div>
+      <div class="a-or"><span>atau dengan email</span></div>
+      <form id="aForm" novalidate>
+        <div class="a-f" id="aNamaW" hidden><label for="aNama">Nama lengkap</label><input id="aNama" maxlength="40" autocomplete="name" placeholder="Mis. Budi Santoso"></div>
+        <div class="a-f"><label for="aEmail">Email</label><input id="aEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nama@email.com"></div>
+        <div class="a-f"><label for="aSandi">Kata sandi</label>
+          <div class="a-pw"><input id="aSandi" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter"><button type="button" id="aMata" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="a-str" id="aStr" hidden><i></i><i></i><i></i><i></i><span id="aStrT"></span></div>
+        </div>
+        <button type="button" class="a-lupa" id="aLupa" hidden>Lupa kata sandi?</button>
+        <div class="a-f" id="aKonfW" hidden><label for="aKonf">Ulangi kata sandi</label><input id="aKonf" type="password" autocomplete="new-password" placeholder="Ketik ulang kata sandi"></div>
+        <p class="a-err" id="aErr" role="alert" hidden></p>
+        <p class="a-info" id="aInfo" role="status" hidden></p>
+        <button class="btn" id="aKirim" type="submit">Masuk</button>
+      </form>
+      <p class="a-foot" id="aFoot">Akunmu dan datanya disimpan di browser perangkat ini. Data tiap akun terpisah dan tidak dikirim ke server mana pun.</p>
+    </div>
+  </section>
+</main>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><img src="icons/logo-256.png" alt=""></div>
+    <div><h1>DuitKu</h1><p class="sub" id="tgl"></p></div>
+    <span class="cloud" id="cloud" title="Status sinkronisasi" role="img" aria-label="Status sinkronisasi"></span>
+    <button class="tema" id="tema" type="button" aria-label="Ganti tema terang atau gelap">&#9680;</button>
+  </div>
+
+  <div class="saldo" data-pg="1">
+    <div class="hi-row"><button class="hi-av" id="hiAv" type="button" aria-label="Buka profil" hidden>D</button><div class="hi" id="hi"></div></div>
+    <small>Total saldo</small>
+    <div class="big" id="saldo">Rp 0</div>
+    <div class="chip" id="net"></div>
+    <svg id="spark" viewBox="0 0 300 50" preserveAspectRatio="none" style="width:100%;height:58px;display:block;margin:12px 0 14px" role="img" aria-label="Pergerakan saldo bulan ini"></svg>
+    <div class="row2">
+      <div><small>&#8593; Pemasukan bulan ini</small><b id="tin">Rp 0</b></div>
+      <div><small>&#8595; Pengeluaran bulan ini</small><b id="tout">Rp 0</b></div>
+    </div>
+  </div>
+
+  <div class="nav" data-pg="1 2 3" style="margin-top:20px">
+    <button id="prev" type="button" aria-label="Bulan sebelumnya">‹</button>
+    <b id="bln"></b>
+    <button id="next" type="button" aria-label="Bulan berikutnya">›</button>
+  </div>
+
+  <div class="card" id="onb" data-pg="1" hidden>
+    <h2>Mulai di DuitKu</h2>
+    <div class="stp"><span>1</span><div>Buka menu <b>Catat</b> dan simpan transaksi pertamamu.</div></div>
+    <div class="stp"><span>2</span><div>Atur <b>anggaran bulanan</b> agar pengeluaran terkendali.</div></div>
+    <div class="stp"><span>3</span><div>Buat <b>target tabungan</b> untuk tujuan besarmu.</div></div>
+    <button class="btn" id="onbGo" type="button" style="margin-top:12px">Catat transaksi pertama</button>
+  </div>
+
+  <div class="kpis" data-pg="1">
+    <div class="kpi" style="--c:var(--out)"><span>Rata-rata per hari</span><b id="k1">-</b><em id="k1s"></em></div>
+    <div class="kpi" style="--c:#2b7fb8"><span>Transaksi</span><b id="k2">-</b><em id="k2s"></em></div>
+    <div class="kpi" style="--c:var(--in)"><span>Uang tersisa</span><b id="k3">-</b><em id="k3s"></em></div>
+    <div class="kpi" style="--c:var(--warn)"><span>Sisa anggaran</span><b id="k4">-</b><em id="k4s"></em></div>
+  </div>
+
+  <div class="card" data-pg="1" style="margin-top:0">
+    <h2>Anggaran bulan ini</h2>
+    <div class="lbl"><span id="bTxt">Belum diatur</span><span id="bSisa"></span></div>
+    <div class="prog"><i id="bBar"></i></div>
+    <input id="bInput" type="number" inputmode="numeric" min="0" placeholder="Atur anggaran bulanan (Rp)" style="margin-top:12px;margin-bottom:10px" aria-label="Anggaran bulanan">
+    <div class="two"><button class="btn" id="bSet" type="button">Simpan anggaran</button><button class="btn ghost" id="bDel" type="button" style="margin-top:0">Hapus</button></div>
+    <p class="note" id="bNote"></p>
+  </div>
+
+  <div class="card lap" data-pg="3">
+    <h2>Ringkasan bulan ini</h2>
+    <p class="hint">Gambaran singkat: berapa uang yang masuk, berapa yang keluar, dan berapa yang tersisa.</p>
+    <div id="lapSum"></div>
+  </div>
+
+  <div class="card" data-pg="3">
+    <h2>Ke mana uangmu pergi?</h2>
+    <p class="hint">Diagram lingkaran menunjukkan pembagian belanjamu. Makin besar potongannya, makin banyak uang yang dipakai di situ.</p>
+    <p class="say" id="catSay"></p>
+    <svg id="donut" viewBox="0 0 120 120" style="width:170px;height:170px;display:block;margin:0 auto 8px" role="img" aria-label="Diagram pengeluaran per kategori"></svg>
+    <div class="legend" id="leg"></div>
+    <div id="cats"></div>
+    <div id="lainInfo"></div>
+  </div>
+
+  <div class="card" data-pg="3">
+    <h2>5 belanja terbesar</h2>
+    <p class="hint">Pengeluaran paling besar bulan ini. Cek apakah semuanya memang perlu.</p>
+    <ul id="top5"></ul>
+  </div>
+
+  <div class="card" data-pg="3">
+    <h2>Dari mana uangmu datang?</h2>
+    <p class="hint">Sumber pemasukanmu bulan ini.</p>
+    <div id="catsIn"></div>
+  </div>
+
+  <div class="card" data-pg="3">
+    <h2>Pakai apa kamu membayar?</h2>
+    <p class="hint">Cara pembayaran yang paling sering kamu pakai untuk belanja.</p>
+    <div id="mets"></div>
+  </div>
+
+  <div class="card" data-pg="3">
+    <h2>Angka penting</h2>
+    <p class="hint">Beberapa angka kunci untuk memahami kebiasaan belanjamu.</p>
+    <div id="stat"></div>
+  </div>
+
+  <div class="card" data-pg="3">
+    <h2>Saran untukmu</h2>
+    <div id="tips"></div>
+  </div>
+
+  <div class="card" data-pg="1">
+    <h2>Pengeluaran harian</h2>
+    <svg class="chart" id="harian" viewBox="0 0 300 90" role="img" aria-label="Grafik pengeluaran harian"></svg>
+    <p class="note">Garis putus-putus: rata-rata pengeluaran per hari.</p>
+  </div>
+
+  <div class="card" data-pg="1">
+    <h2>Transaksi terbaru</h2>
+    <ul id="recent"></ul>
+  </div>
+
+  <div class="card" data-pg="1">
+    <h2>Pemasukan vs pengeluaran, 6 bulan</h2>
+    <svg class="chart" id="tren" viewBox="0 0 300 110" role="img" aria-label="Grafik 6 bulan terakhir"></svg>
+    <p class="note">Hijau: pemasukan. Merah: pengeluaran.</p>
+  </div>
+
+  <div class="card" data-pg="1">
+    <h2>Target tabungan</h2>
+    <div id="tList"></div>
+    
+    <div class="tg">
+      <input id="tNama" placeholder="Nama target (mis. Laptop baru)" maxlength="40" aria-label="Nama target">
+      <input id="tJml" type="number" inputmode="numeric" min="0" placeholder="Jumlah target (Rp)" aria-label="Jumlah target">
+      <label class="note" for="tTgl">Tenggat (opsional)</label>
+      <input id="tTgl" type="date" aria-label="Tenggat target">
+      <button class="btn" id="tSet" type="button">Tambah target</button>
+    </div>
+    <h3 class="sub2">Setor atau tarik tabungan</h3>
+    <select id="dSel" aria-label="Pilih target"></select>
+    <input id="dJml" type="number" inputmode="numeric" min="1" placeholder="Jumlah (Rp)" aria-label="Jumlah setoran">
+    <label class="chk"><input type="checkbox" id="dCat"> Catat juga sebagai transaksi (kategori Tabungan)</label>
+    <div class="two"><button class="btn" id="dIn" type="button">Setor</button><button class="btn ghost" id="dOut" type="button" style="margin-top:0">Tarik</button></div>
+    <p class="note">Saldo tabungan tiap target dihitung terpisah dari saldo utama. Centang opsi di atas kalau uangnya memang keluar dari saldo.</p>
+  </div>
+
+  <div class="card" data-pg="2">
+    <div class="rw-head"><h2>Riwayat</h2><button class="btn sm" id="addBtn" type="button">+ Catat transaksi</button></div>
+    <div class="filters">
+      <input id="cari" type="search" placeholder="Cari catatan" aria-label="Cari">
+      <select id="fj" aria-label="Filter jenis"><option value="">Semua</option><option value="in">Masuk</option><option value="out">Keluar</option><option value="struk">Ada struk</option></select>
+    </div>
+    <ul id="list"></ul>
+  </div>
+
+  <div class="set" data-pg="5">
+    <header class="set-head"><h2>Pengaturan</h2><p class="sub">Atur tampilan dan cara DuitKu bekerja untukmu.</p></header>
+
+    <h3 class="set-grp" hidden>Profil</h3>
+    <div class="card set-card prof" id="acct" hidden>
+      <div class="prof-top">
+        <button class="prof-av" id="acAv" type="button" aria-label="Ganti foto profil">D</button>
+        <div class="prof-tx"><b id="acNama">Pengguna</b><span id="acEmail"></span><em id="acVia"></em></div>
+        <button class="btn ghost sm" id="keluar" type="button">Keluar</button>
+      </div>
+      <input type="file" id="profFile" accept="image/*" hidden>
+      <div class="prof-acts"><button class="btn ghost sm" id="profFoto" type="button">Ganti foto</button><button class="btn ghost sm" id="profFotoDel" type="button" hidden>Hapus foto</button></div>
+      <div class="srow col"><div class="stx"><label for="pNama"><b>Nama lengkap</b></label><span>Tampil di profilmu</span></div>
+        <input id="pNama" maxlength="40" placeholder="Mis. Budi Santoso" autocomplete="name"></div>
+      <div class="srow col"><div class="stx"><label for="sNama"><b>Nama panggilan</b></label><span>Dipakai di sapaan beranda</span></div>
+        <input id="sNama" maxlength="24" placeholder="Mis. Budi" autocomplete="given-name"></div>
+      <p class="note" id="profMsg" role="status"></p>
+      <button class="btn" id="profSimpan" type="button">Simpan profil</button>
+    </div>
+
+    <h3 class="set-grp">Tampilan</h3>
+    <div class="card set-card">
+      <div class="srow"><div class="stx"><b id="sTemaL">Tema</b><span>Terang, gelap, atau ikuti perangkat</span></div>
+        <div class="seg ctl" data-pref="tema" role="group" aria-labelledby="sTemaL"><button type="button" data-v="sistem">Sistem</button><button type="button" data-v="terang">Terang</button><button type="button" data-v="gelap">Gelap</button></div></div>
+      <div class="srow"><div class="stx"><b id="sUkL">Ukuran teks</b><span>Perbesar jika sulit dibaca</span></div>
+        <div class="seg ctl" data-pref="ukuran" role="group" aria-labelledby="sUkL"><button type="button" data-v="kecil">Kecil</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="besar">Besar</button></div></div>
+    </div>
+
+    <h3 class="set-grp" id="grpAkun" hidden>Keamanan akun</h3>
+    <div class="card set-card" id="cardAman" hidden>
+      <div class="srow col" id="rowSandi">
+        <div class="srow-in"><div class="stx"><b>Kata sandi</b><span>Ganti kata sandi akun email</span></div><button class="btn ghost sm" id="pwOpen" type="button" aria-expanded="false" aria-controls="pwBox">Ubah</button></div>
+        <div class="subform" id="pwBox" hidden>
+          <input id="pwLama" type="password" autocomplete="current-password" placeholder="Kata sandi lama" aria-label="Kata sandi lama">
+          <input id="pwBaru" type="password" autocomplete="new-password" placeholder="Kata sandi baru (min. 8, huruf dan angka)" aria-label="Kata sandi baru">
+          <input id="pwKonf" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi baru" aria-label="Ulangi kata sandi baru">
+          <p class="note" id="pwMsg" role="alert"></p>
+          <button class="btn" id="pwSimpan" type="button">Simpan kata sandi</button>
+        </div>
+      </div>
+      <div class="srow col">
+        <div class="srow-in"><div class="stx"><b>Hapus akun</b><span>Menghapus akun dan semua datanya dari perangkat ini</span></div><button class="btn ghost danger sm" id="delOpen" type="button" aria-expanded="false" aria-controls="delBox">Hapus</button></div>
+        <div class="subform" id="delBox" hidden>
+          <p class="note">Tindakan ini tidak bisa dibatalkan. Cadangkan data dulu jika perlu. Ketik <b>HAPUS</b> untuk melanjutkan.</p>
+          <input id="delKonf" placeholder="Ketik HAPUS" autocomplete="off" aria-label="Ketik HAPUS untuk konfirmasi">
+          <button class="btn ghost danger" id="delGo" type="button" disabled>Hapus akun saya</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="set-grp">Data dan cadangan</h3>
+    <div class="card set-card">
+      <div class="acts">
+        <button class="btn ghost" id="exp" type="button">Salin data (CSV)</button>
+        <button class="btn ghost" id="bak" type="button">Cadangkan (.json)</button>
+        <button class="btn ghost" id="pul" type="button">Pulihkan cadangan</button>
+        <button class="btn ghost danger" id="reset" type="button">Hapus semua catatan</button>
+      </div>
+      <input type="file" id="rst" accept=".json,application/json" hidden>
+      <textarea id="csv" readonly aria-label="Data CSV"></textarea>
+      <div class="sep"></div>
+      <div class="stx"><b>Ekspor ke Excel</b><span id="xnote">Berisi total pemasukan, pengeluaran, dan sisa uang; semua catatan dengan saldo berjalan; serta foto struk di dalam file. Pilih ukuran kertas supaya hasil cetak langsung pas.</span></div>
+      <select id="xsc" aria-label="Cakupan data"><option value="bulan">Bulan yang sedang dilihat</option><option value="semua">Semua data</option></select>
+      <div class="two"><select id="xkertas" aria-label="Ukuran kertas"><option value="A4">Kertas A4</option><option value="A5">Kertas A5</option><option value="F4">Kertas F4 / Folio</option><option value="Letter">Kertas Letter</option><option value="Legal">Kertas Legal</option></select>
+      <select id="xorient" aria-label="Arah kertas"><option value="auto">Arah otomatis</option><option value="portrait">Tegak (potret)</option><option value="landscape">Mendatar (lanskap)</option></select></div>
+      <button class="btn" id="xl" type="button">Unduh Excel (.xlsx)</button>
+      <button class="btn ghost" id="galBtn" type="button">Lihat semua foto struk</button>
+    </div>
+
+    <h3 class="set-grp">Aplikasi</h3>
+    <div class="card set-card" id="pwaCard" hidden>
+      <div class="stx"><b>Pasang aplikasi</b><span id="pwaTxt">Pasang DuitKu di layar utama agar terbuka seperti aplikasi biasa dan bisa dipakai tanpa internet.</span></div>
+      <button class="btn" id="pwaBtn" type="button" hidden>Pasang DuitKu</button>
+    </div>
+    <div class="card set-card">
+      <div class="srow"><div class="stx"><b>Tentang DuitKu</b><span>Kenali fitur dan cerita aplikasi ini</span></div><button class="btn ghost sm" id="tentangBtn" type="button">Buka</button></div>
+    </div>
+    <div class="card set-card">
+      <div class="stx"><b>Sinkronisasi online</b><span id="cstat">Memeriksa koneksi...</span></div>
+      <button class="btn ghost" id="cnow" type="button">Sinkronkan sekarang</button>
+      <div class="sep"></div>
+      <button class="btn ghost" id="sReset" type="button">Kembalikan pengaturan ke bawaan</button>
+    </div>
+    <p class="note set-foot">DuitKu 2.6: Rancang Bangun Aplikasi Web Pencatatan Keuangan Harian.</p>
+  </div>
+
+  <div class="card calc-card" data-pg="4">
+    <div class="calc-head">
+      <h2>Kalkulator</h2>
+      <div class="seg c2 mini" id="calcMode" role="group" aria-label="Mode kalkulator"><button type="button" data-m="std">Standar</button><button type="button" data-m="sci">Ilmiah</button></div>
+    </div>
+    <div class="calc-disp">
+      <div class="calc-meta"><span class="badge" id="calcMem" hidden>M</span><span class="badge" id="calcAng" hidden>DEG</span></div>
+      <div class="calc-expr" id="calcExpr" aria-live="off">0</div>
+      <div class="calc-res" id="calcRes" role="button" tabindex="0" title="Ketuk untuk menyalin hasil" aria-live="polite">0</div>
+    </div>
+    <div class="calc-mem" id="calcMemRow" role="group" aria-label="Memori">
+      <button type="button" data-c="MC">MC</button><button type="button" data-c="MR">MR</button><button type="button" data-c="M+">M+</button><button type="button" data-c="M-">M&minus;</button><button type="button" data-c="MS">MS</button>
+    </div>
+    <div class="calc-sci" id="calcSci" hidden>
+      <button type="button" data-c="DEG" class="tg">DEG</button><button type="button" data-c="sin(">sin</button><button type="button" data-c="cos(">cos</button><button type="button" data-c="tan(">tan</button>
+      <button type="button" data-c="pi">&pi;</button><button type="button" data-c="euler">e</button><button type="button" data-c="ln(">ln</button><button type="button" data-c="log(">log</button>
+      <button type="button" data-c="sqrt(">&radic;</button><button type="button" data-c="SQ">x&sup2;</button><button type="button" data-c="^">x&#696;</button><button type="button" data-c="INV">1/x</button>
+    </div>
+    <div class="calc-util" id="calcUtil">
+      <button type="button" data-c="(">(</button><button type="button" data-c=")">)</button><button type="button" data-c="NEG" aria-label="Ganti tanda plus minus">&plusmn;</button><button type="button" data-c="ANS">Ans</button>
+    </div>
+    <div class="calc-grid" id="calcGrid">
+      <button type="button" class="ck fn" data-c="AC">AC</button>
+      <button type="button" class="ck fn" data-c="DEL" aria-label="Hapus satu karakter">&#9003;</button>
+      <button type="button" class="ck fn" data-c="%">%</button>
+      <button type="button" class="ck op" data-c="/" aria-label="Bagi">&divide;</button>
+
+      <button type="button" class="ck" data-c="7">7</button>
+      <button type="button" class="ck" data-c="8">8</button>
+      <button type="button" class="ck" data-c="9">9</button>
+      <button type="button" class="ck op" data-c="*" aria-label="Kali">&times;</button>
+
+      <button type="button" class="ck" data-c="4">4</button>
+      <button type="button" class="ck" data-c="5">5</button>
+      <button type="button" class="ck" data-c="6">6</button>
+      <button type="button" class="ck op" data-c="-" aria-label="Kurang">&minus;</button>
+
+      <button type="button" class="ck" data-c="1">1</button>
+      <button type="button" class="ck" data-c="2">2</button>
+      <button type="button" class="ck" data-c="3">3</button>
+      <button type="button" class="ck op" data-c="+" aria-label="Tambah">+</button>
+
+      <button type="button" class="ck" data-c="000">000</button>
+      <button type="button" class="ck" data-c="0">0</button>
+      <button type="button" class="ck" data-c="." aria-label="Koma desimal">,</button>
+      <button type="button" class="ck eq" data-c="=" aria-label="Sama dengan">=</button>
+    </div>
+    <div class="two calc-act">
+      <button class="btn" id="calcUse" type="button">Gunakan ke Catat</button>
+      <button class="btn ghost" id="calcHistBtn" type="button" aria-expanded="false" aria-controls="calcHist">Riwayat <span class="cnt" id="calcHistN"></span></button>
+    </div>
+    <div class="calc-hist" id="calcHist" hidden></div>
+    <p class="note">Mendukung keyboard (angka, + &minus; * /, ^, kurung, Enter, Backspace, Esc). Persen gaya belanja: 200000&minus;15% = 170000.</p>
+  </div>
+</div>
+
+<button class="fab" id="fab" data-pg="1 2" type="button" aria-label="Tambah transaksi">+</button>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-box" id="sheetBox" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="sheet-head" id="sheetHead"><i class="sheet-grab" aria-hidden="true"></i><h2 id="sheetT">Catat transaksi</h2><button class="sheet-x" id="sheetX" type="button" aria-label="Tutup">&times;</button></div>
+    <div class="sheet-body">
+    <div class="tabs">
+      <button id="bOut" class="on out" type="button">Pengeluaran</button>
+      <button id="bIn" class="in" type="button">Pemasukan</button>
+    </div>
+    <input id="ket" placeholder="Keterangan (mis. makan siang)" maxlength="60" aria-label="Keterangan">
+    <input id="jml" type="number" inputmode="numeric" min="1" placeholder="Jumlah (Rp)" aria-label="Jumlah">
+    <select id="kat" aria-label="Kategori"></select>
+    <div class="lain" id="lainWrap" hidden><input id="lain" maxlength="40" placeholder="Tulis keterangan kategori lainnya (mis. parkir, donasi)" aria-label="Keterangan kategori lainnya"></div>
+    <select id="met" aria-label="Metode pembayaran"><option>Tunai</option><option>Transfer</option><option>E-wallet</option><option>Kartu</option></select>
+    <input id="tglIn" type="date" aria-label="Tanggal">
+    <div class="struk">
+      <input id="foto" type="file" accept="image/*" hidden>
+      <button class="btn ghost" id="fotoBtn" type="button">Tambah foto struk (opsional)</button>
+      <div class="struk-prev" id="fotoPrev" hidden><img id="fotoImg" alt="Pratinjau foto struk"><button type="button" id="fotoDel" aria-label="Hapus foto struk">×</button></div>
+      <p class="note" style="margin:8px 0 0">Foto disimpan di perangkat ini saja dan tidak ikut sinkronisasi atau cadangan.</p>
+    </div>
+    <button class="btn" id="simpan" type="button">Simpan catatan</button>
+    <button class="btn ghost" id="batal" type="button" hidden>Batal ubah</button>
+    </div>
+  </div>
+</div>
+<div class="tt" id="tentang" hidden role="dialog" aria-modal="true" aria-labelledby="ttJudul">
+  <div class="tt-bar" aria-hidden="true"><i id="ttBar"></i></div>
+  <button class="tt-x" id="ttX" type="button" aria-label="Tutup">&times;</button>
+  <div class="tt-scroll" id="ttScroll">
+    <div class="tt-in">
+      <section class="tt-hero">
+        <div class="tt-orb" aria-hidden="true"><i></i><i></i></div>
+        <div class="tt-logo" aria-hidden="true"><img src="icons/logo-256.png" alt=""></div>
+        <h2 id="ttJudul">DuitKu</h2>
+        <p class="tt-tag">Catat, atur, dan pahami uangmu.</p>
+        <span class="tt-chip">Versi 2.7</span>
+        <div class="tt-hint" id="ttHint" aria-hidden="true"><span>Geser ke bawah</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      </section>
+
+      <section class="tt-sec">
+        <p class="tt-eye tt-r">Apa itu DuitKu?</p>
+        <h3 class="tt-h tt-r">Teman catatan keuangan harianmu.</h3>
+        <p class="tt-p tt-r">DuitKu membantumu mencatat setiap rupiah yang masuk dan keluar, lalu mengubahnya menjadi gambaran yang mudah dibaca. Tanpa istilah rumit, tanpa iklan, dan bisa dipakai tanpa internet.</p>
+      </section>
+
+      <section class="tt-sec">
+        <p class="tt-eye tt-r">Yang bisa kamu lakukan</p>
+        <div class="tt-cards">
+      <article class="tt-r tt-card l" style="--c:#1f7a4d"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><b>Catat dalam hitungan detik</b><p>Pemasukan dan pengeluaran, lengkap dengan kategori, metode bayar, dan tanggal.</p></div></article>
+      <article class="tt-r tt-card r" style="--c:#2b7fb8"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span><div><b>Anggaran yang menjaga</b><p>Atur batas bulanan dan lihat sisa uang yang boleh dipakai tiap hari.</p></div></article>
+      <article class="tt-r tt-card l" style="--c:#d89a1c"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg></span><div><b>Target tabungan</b><p>Kumpulkan untuk laptop, liburan, atau dana darurat, lengkap dengan tenggat.</p></div></article>
+      <article class="tt-r tt-card r" style="--c:#7a5bb5"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>Foto struk</b><p>Lampirkan foto struk sebagai bukti. Tersimpan aman di perangkatmu.</p></div></article>
+      <article class="tt-r tt-card l" style="--c:#c4452f"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Laporan yang mudah dipahami</b><p>Status keuangan, belanja terbesar, dan saran dalam bahasa sehari-hari.</p></div></article>
+      <article class="tt-r tt-card r" style="--c:#2aa198"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><div><b>Kalkulator lengkap</b><p>Mode standar dan ilmiah, memori, riwayat, dan persen gaya belanja.</p></div></article>
+      <article class="tt-r tt-card l" style="--c:#b5568a"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></span><div><b>Ekspor ke Excel</b><p>Satu file rapi berisi ringkasan, rincian, dan foto struk, siap dicetak.</p></div></article>
+      <article class="tt-r tt-card r" style="--c:#6b7a72"><span class="tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></span><div><b>Privasi di tanganmu</b><p>Data tiap akun tersimpan di perangkatmu, bukan di server siapa pun.</p></div></article>
+        </div>
+      </section>
+
+      <section class="tt-sec">
+        <p class="tt-eye tt-r">Cara kerjanya</p>
+        <h3 class="tt-h tt-r">Tiga langkah saja.</h3>
+        <ol class="tt-steps">
+        <li class="tt-r tt-step"><span class="tt-no">1</span><div><b>Buat akun atau masuk</b><p>Daftar dengan email atau Google. Data tiap akun terpisah.</p></div></li>
+        <li class="tt-r tt-step"><span class="tt-no">2</span><div><b>Catat setiap transaksi</b><p>Tekan tombol + lalu isi jumlah, kategori, dan keterangan. Foto struk boleh menyusul.</p></div></li>
+        <li class="tt-r tt-step"><span class="tt-no">3</span><div><b>Baca laporannya</b><p>Lihat ke mana uangmu pergi, lalu atur anggaran dan target tabunganmu.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="tt-sec">
+        <div class="tt-nums">
+          <div class="tt-r tt-num"><b data-n="15">0</b><span>kategori siap pakai</span></div>
+          <div class="tt-r tt-num"><b data-n="4">0</b><span>metode pembayaran</span></div>
+          <div class="tt-r tt-num"><b data-n="6">0</b><span>lembar di file Excel</span></div>
+          <div class="tt-r tt-num"><b data-n="0">0</b><span>iklan dan pelacak</span></div>
+        </div>
+      </section>
+
+      <section class="tt-sec">
+        <div class="tt-r tt-priv">
+          <h3>Datamu milikmu.</h3>
+          <p>Catatan dan akunmu tersimpan online (bila akun online aktif) sehingga ikut ke perangkat lain. Foto struk hanya disimpan di perangkat ini. Tetap cadangkan secara berkala lewat Pengaturan.</p>
+        </div>
+      </section>
+
+      <section class="tt-sec">
+        <p class="tt-eye tt-r">Perjalanan DuitKu</p>
+        <ul class="tt-vers">
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.7</b><span>Akun online, masuk Google, dan sinkron cloud</span></div></li>
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.6</b><span>Animasi main lagi saat digeser naik atau turun</span></div></li>
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.5</b><span>Gerak halus seragam di seluruh aplikasi</span></div></li>
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.4</b><span>Tentang aplikasi yang muncul bertahap</span></div></li>
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.3</b><span>Catat transaksi sebagai pop-up lembut</span></div></li>
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.2</b><span>Excel dengan foto struk dan galeri struk</span></div></li>
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.1</b><span>Laporan lebih jelas, foto struk, edit profil</span></div></li>
+        <li class="tt-r tt-ver"><i></i><div><b>Versi 2.0</b><span>Login dan daftar, kalkulator ilmiah</span></div></li>
+        </ul>
+      </section>
+
+      <section class="tt-sec tt-end">
+        <p class="tt-r tt-p">DuitKu: Rancang Bangun Aplikasi Web Pencatatan Keuangan Harian.</p>
+        <button class="btn tt-r" id="ttGo" type="button">Mulai mencatat</button>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="modal gal" id="galeri" hidden role="dialog" aria-modal="true" aria-label="Galeri foto struk"><button class="modal-x" id="galeriX" type="button" aria-label="Tutup">×</button>
+  <div class="gal-box"><h2>Foto struk <span class="cnt" id="galeriN"></span></h2>
+    <select id="galeriSc" aria-label="Cakupan foto"><option value="semua">Semua data</option><option value="bulan">Bulan yang sedang dilihat</option></select>
+    <div class="gal-grid" id="galeriG"></div></div></div>
+<div class="modal" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Foto struk"><button class="modal-x" id="viewerX" type="button" aria-label="Tutup">×</button>
+  <button class="modal-nav prev" id="viewerP" type="button" aria-label="Struk sebelumnya">‹</button>
+  <figure class="vw"><img id="viewerImg" alt="Foto struk"><figcaption><b id="viewerT"></b><span id="viewerS"></span></figcaption></figure>
+  <button class="modal-nav next" id="viewerN" type="button" aria-label="Struk berikutnya">›</button>
+  <button class="btn vw-save" id="viewerSave" type="button">Simpan foto</button></div>
+<div class="toast" id="toast" role="status"></div>
+<nav class="bar" aria-label="Menu utama">
+  <i class="bar-ind" id="barInd" aria-hidden="true"></i>
+  <button type="button" class="on" data-t="1"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
+  <button type="button" data-t="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Catat</button>
+  <button type="button" data-t="4"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>Kalkulator</button>
+  <button type="button" data-t="3"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Laporan</button>
+  <button type="button" data-t="5"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Pengaturan</button>
+</nav>
+
+<noscript>Aktifkan JavaScript untuk memakai DuitKu.</noscript>
+
+<!-- Gerbang masuk dimuat lebih dulu. Kode aplikasi (js/*.js) dimuat otomatis oleh auth.js setelah login. -->
+<script src="js/auth-config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

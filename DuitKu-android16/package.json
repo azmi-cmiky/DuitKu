@@ -1,0 +1,25 @@
+{
+  "name": "duitku",
+  "version": "2.7.0",
+  "private": true,
+  "description": "Aplikasi web pencatatan keuangan harian",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node tests/run.js && node tests/cloud.js && node tests/auth.js",
+    "build:www": "node scripts/build-www.js",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npm run build:www && npx cap sync android",
+    "cap:open": "npx cap open android",
+    "android:setup": "node scripts/setup-android.js",
+    "android:apk": "npm run android:setup && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
